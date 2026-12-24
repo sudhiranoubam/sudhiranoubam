@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Silver Jubilee for HWHL — Entry Pass & Check-In</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --surface: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #eab308;
+      --accent-ink: #0f172a;
+      --ok: #22c55e;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: linear-gradient(180deg, var(--bg) 0%, #020617 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(234, 179, 8, 0.16);
+      color: #fde047;
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 6px; font-size: 24px; }
+    .sub { color: var(--muted); font-size: 14px; margin: 0 0 14px; line-height: 1.5; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    input, select, button {
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 11px 14px;
+      font-size: 15px;
+    }
+    input, select {
+      background: var(--surface);
+      color: var(--text);
+      flex: 1 1 200px;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+    button.secondary {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .pass {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 18px;
+      margin-top: 14px;
+    }
+    .pass.active { display: block; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .kv { background: var(--card); border-radius: 10px; padding: 10px 12px; }
+    .kv small { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; }
+    .kv strong { font-size: 15px; }
+    .status-ok { color: var(--ok); font-weight: 700; }
+    .wa-btn {
+      display: inline-block;
+      text-decoration: none;
+      background: #16a34a;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .staff-only { display: none; }
+    body.is-staff .staff-only { display: block; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); }
+    .muted { color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="badge">25th Batch Milestone · Batches 24 &amp; 25</div>
+      <h1>Silver Jubilee for HWHL</h1>
+      <p class="sub">
+        Powered by Wellness Solutions · 27 December 2026<br />
+        Royal Conference Hall, Classic Hotel, Imphal
+      </p>
+
+      <div class="row">
+        <input id="lookupInput" type="text" placeholder="Enter Serial No. (e.g. 002) or Name" autocomplete="off" />
+        <button id="lookupBtn" type="button">Find Entry Pass</button>
+        <a
+          id="waLink"
+          class="wa-btn"
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://wa.me/918974292804?text=Hello%20Coach%20Sudhir%2C%20I%20would%20like%20to%20confirm%20my%20entry%20pass%20for%20the%20Silver%20Jubilee%20for%20HWHL%2025th%20Batch%20celebration."
+        >
+          Message Coach Sudhir on WhatsApp
+        </a>
+      </div>
+
+      <div id="passCard" class="pass" aria-live="polite">
+        <div class="row" style="justify-content: space-between; align-items: center;">
+          <div>
+            <div class="muted">OFFICIAL GUEST ENTRY PASS</div>
+            <h2 id="pName" style="margin: 2px 0 0;">—</h2>
+          </div>
+          <span id="pStatus" class="status-ok">Confirmed</span>
+        </div>
+
+        <div class="grid">
+          <div class="kv"><small>Serial No.</small><strong id="pSerial">—</strong></div>
+          <div class="kv"><small>Health Buddy</small><strong id="pBuddy">—</strong></div>
+          <div class="kv"><small>Batch</small><strong id="pBatch">—</strong></div>
+          <div class="kv"><small>Role</small><strong id="pRole">—</strong></div>
+        </div>
+
+        <div class="row">
+          <a
+            id="waPassLink"
+            class="wa-btn"
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://wa.me/918974292804?text=Hello%20Coach%20Sudhir%2C%20confirming%20my%20pass."
+          >
+            Confirm Pass on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card staff-only">
+      <div class="row" style="justify-content: space-between; align-items: center;">
+        <div>
+          <h2 style="margin: 0;">Staff Check-In Desk</h2>
+          <div id="staffStats" class="muted">Total: 0 · Checked In: 0</div>
+        </div>
+        <button id="syncBtn" class="secondary" type="button">Sync Sheets</button>
+      </div>
+
+      <div class="row" style="margin-top: 12px;">
+        <input id="addSerial" type="text" placeholder="Serial No. (e.g. 009)" />
+        <input id="addName" type="text" placeholder="Guest Name" />
+        <input id="addBuddy" type="text" placeholder="Health Buddy" />
+        <select id="addBatch"></select>
+        <select id="addRole">
+          <option>Participant</option>
+          <option>Family Member</option>
+          <option>Health Buddy</option>
+          <option>Special Guest</option>
+          <option>Achiever of 25 batch</option>
+          <option>Achiever of 24 Batch</option>
+        </select>
+        <button id="addBtn" type="button">Add &amp; Check In</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Serial</th><th>Name</th><th>Health Buddy</th><th>Batch</th><th>Role</th><th>Action</th></tr>
+        </thead>
+        <tbody id="guestRows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_BASE = "https://wa.me/918974292804?text=";
+    const APPS_SCRIPT_URL = ""; // Optional: paste deployed Apps Script Web App URL
+
+    const isStaff = new URLSearchParams(location.search).get("staff") === "1";
+    if (isStaff) document.body.classList.add("is-staff");
+
+    const batchSelect = document.getElementById("addBatch");
+    for (let b = 1; b <= 26; b++) {
+      const opt = document.createElement("option");
+      opt.value = String(b);
+      opt.textContent = "Batch " + b;
+      if (b === 25) opt.selected = true;
+      batchSelect.appendChild(opt);
+    }
+
+    const STORAGE_KEY = "hwhl_25_guests_v1";
+    const defaultGuests = [
+      { serial: "001", name: "Dr. Oinam Ramesh Singh", buddy: "Convenor", batch: "25", role: "Special Guest", checkedIn: false },
+      { serial: "002", name: "Sample Guest", buddy: "Coach Sudhir", batch: "25", role: "Participant", checkedIn: false }
+    ];
+
+    function loadGuests() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        return Array.isArray(saved) && saved.length ? saved : defaultGuests;
+      } catch {
+        return defaultGuests;
+      }
+    }
+
+    let guests = loadGuests();
+    const saveGuests = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(guests));
+    const normSerial = (v) => String(v ||
