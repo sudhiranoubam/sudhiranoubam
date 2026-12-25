@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Healthy Weight Healthy Living (HWHL) — 21-Day Wellness Program</title>
+  <meta name="description" content="Join the 21-Day Wellness Program with Healthy Weight Healthy Living (HWHL), led by Coach Sudhir Sharma in Imphal, Manipur. Powered by Wellness Solutions." />
+
+  <!-- Favicon / Logo -->
+  <link rel="icon" type="image/png" href="./assets/hwhl-logo.png" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Editorial Fonts: Plus Jakarta Sans & Fraunces -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF9F6',
+            sage: {
+              50: '#F2F7F4',
+              100: '#E1ECE5',
+              200: '#C4D9CC',
+              300: '#9BBDA8',
+              400: '#6E9B80',
+              500: '#4A7C5F',
+              600: '#37624A',
+              700: '#2B4E3B',
+              800: '#223E30',
+              900: '#1B3126',
+            },
+            slateink: '#1E2923',
+            mutedink: '#526159',
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #1E2923;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Smooth Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle Hero Grain & Glow */
+    .hero-glow {
+      background: radial-gradient(ellipse 65% 55% at 50% 0%, rgba(110, 155, 128, 0.16), transparent 70%),
+                  radial-gradient(ellipse 40% 40% at 85% 30%, rgba(196, 217, 204, 0.25), transparent 65%);
+    }
+
+    /* FAQ Accordion Transition */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.35s ease;
+      opacity: 0;
+    }
+    .faq-item.active .faq-content {
+      max-height: 300px;
+      opacity: 1;
+    }
+    .faq-item.active .faq-icon {
+      transform: rotate(45deg);
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden selection:bg-sage-200 selection:text-sage-900">
+
+  <!-- 1. STICKY NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 w-full bg-cream/90 backdrop-blur-md border-b border-sage-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-3 group">
+          <img
+            src="./assets/hwhl-logo.png"
+            alt="Sudhir Sharma's HWHL — Ageing is inevitable, but decay is optional"
+            class="w-11 h-11 rounded-full object-contain p-0.5 ring-2 ring-sage-300 shadow-sm bg-[#F8F6D8] shrink-0"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          />
+          <div class="hidden w-9 h-9 rounded-xl bg-sage-700 text-cream flex items-center justify-center shadow-sm group-hover:bg-sage-600 transition-colors shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22c4.97 0 9-4.03 9-9-4.97 0-9 4.03-9 9z"/>
+              <path d="M12 22c-4.97 0-9-4.03-9-9 4.97 0 9 4.03 9 9z"/>
+              <path d="M12 13V3"/>
+              <path d="M12 8c2.76 0 5-2.24 5-5-2.76 0-5 2.24-5 5z"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="font-serif font-semibold text-lg tracking-tight text-sage-900 block">HWHL</span>
+            <span class="text-[11px] font-medium tracking-wide uppercase text-sage-600 block -mt-0.5">21-Day Wellness</span>
+          </div>
+        </a>
+
+        <!-- Desktop Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-mutedink">
+          <a href="#why" class="hover:text-sage-700 transition-colors">Why Healthspan</a>
+          <a href="#protocol" class="hover:text-sage-700 transition-colors">The Protocol</a>
+          <a href="#timeline" class="hover:text-sage-700 transition-colors">21-Day Plan</a>
+          <a href="#community" class="hover:text-sage-700 transition-colors">Community</a>
+          <a href="#faq" class="hover:text-sage-700 transition-colors">FAQ</a>
+        </nav>
+
+        <!-- Nav CTA & Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <button onclick="openAssessmentModal()" class="hidden sm:inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-sage-700 text-cream text-sm font-semibold hover:bg-sage-800 shadow-sm hover:shadow transition-all">
+            Free Health Risk Assessment
+          </button>
+          <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-sage-800 hover:bg-sage-100 transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-sage-200/70 space-y-2">
+        <a href="#why" class="block px-3 py-2 rounded-lg text-sm font-medium text-sage-800 hover:bg-sage-100">Why Healthspan</a>
+        <a href="#protocol" class="block px-3 py-2 rounded-lg text-sm font-medium text-sage-800 hover:bg-sage-100">The Protocol</a>
+        <a href="#timeline" class="block px-3 py-2 rounded-lg text-sm font-medium text-sage-800 hover:bg-sage-100">21-Day Plan</a>
+        <a href="#community" class="block px-3 py-2 rounded-lg text-sm font-medium text-sage-800 hover:bg-sage-100">Community</a>
+        <a href="#faq" class="block px-3 py-2 rounded-lg text-sm font-medium text-sage-800 hover:bg-sage-100">FAQ</a>
+        <button onclick="openAssessmentModal()" class="w-full mt-2 px-4 py-3 rounded-full bg-sage-700 text-cream text-sm font-semibold hover:bg-sage-800">
+          Free Health Risk Assessment
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION -->
+  <section class="relative hero-glow pt-14 pb-20 md:pt-24 md:pb-28 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 text-center lg:text-left reveal">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-100 border border-sage-200 text-sage-800 text-xs font-semibold tracking-wide mb-6">
+            <span class="w-2 h-2 rounded-full bg-sage-500 animate-pulse"></span>
+            21-Day Wellness Program · Imphal, Manipur
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium text-sage-900 tracking-tight leading-[1.12] mb-6">
+            Add <span class="text-sage-600 italic">healthy years</span> to your life, starting in just 21 days.
+          </h1>
+
+          <p class="text-base sm:text-lg text-mutedink max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+            Healthy Weight Healthy Living (HWHL) is a community-led <strong>21-Day Wellness Program</strong> uniting our <strong>Unique Solution Protocol</strong>, daily <strong>4:30 AM live routines</strong>, and Ayurvedic Prakriti wisdom with modern metabolic science.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+            <button onclick="openAssessmentModal()" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-sage-700 text-cream font-semibold text-sm sm:text-base hover:bg-sage-800 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+              Start Free Health Risk Assessment
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </button>
+            <a href="#timeline" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white border border-sage-200 text-sage-800 font-semibold text-sm sm:text-base hover:bg-sage-50 transition-all text-center">
+              Explore 21-Day Plan
+            </a>
+          </div>
+
+          <p class="mt-5 text-xs text-mutedink">
+            Guided by <strong class="text-sage-800">Coach Sudhir Sharma</strong> (Anoubam Sudhir Sharma) · Zero Coaching Fees · Community Mentorship
+          </p>
+        </div>
+
+        <!-- Right Visual Card -->
+        <div class="lg:col-span-5 reveal">
+          <div class="relative bg-white rounded-3xl border border-sage-200/80 shadow-xl p-6 sm:p-8 overflow-hidden">
+            <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-sage-100/80"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-4 mb-6">
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-sage-600">Daily Morning Rhythm</p>
+                  <h2 class="font-serif text-2xl text-sage-900 mt-0.5">4:30 AM Live Session</h2>
+                </div>
+                <img
+                  src="./assets/hwhl-logo.png"
+                  alt="Sudhir Sharma's HWHL emblem"
+                  class="w-16 h-16 rounded-full object-contain p-0.5 border-2 border-sage-200 shadow-md bg-[#F8F6D8] shrink-0"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                />
+                <div class="hidden w-12 h-12 rounded-2xl bg-sage-50 border border-sage-200 flex items-center justify-center text-sage-700 shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Lifestyle Balance Mini Visual -->
+              <div class="space-y-4">
+                <div class="p-4 rounded-2xl bg-sage-50/80 border border-sage-100 flex items-center gap-4">
+                  <span class="w-8 h-8 rounded-full bg-sage-700 text-cream text-xs font-bold flex items-center justify-center shrink-0">01</span>
+                  <div>
+                    <h3 class="text-sm font-semibold text-sage-900">Meditation &amp; Breathwork</h3>
+                    <p class="text-xs text-mutedink">Calm the mind and awaken cellular energy</p>
+                  </div>
+                </div>
+                <div class="p-4 rounded-2xl bg-sage-50/80 border border-sage-100 flex items-center gap-4">
+                  <span class="w-8 h-8 rounded-full bg-sage-600 text-cream text-xs font-bold flex items-center justify-center shrink-0">02</span>
+                  <div>
+                    <h3 class="text-sm font-semibold text-sage-900">Zumba &amp; Mindful Movement</h3>
+                    <p class="text-xs text-mutedink">Joyful daily activity for metabolic vitality</p>
+                  </div>
+                </div>
+                <div class="p-4 rounded-2xl bg-sage-50/80 border border-sage-100 flex items-center gap-4">
+                  <span class="w-8 h-8 rounded-full bg-sage-500 text-cream text-xs font-bold flex items-center justify-center shrink-0">03</span>
+                  <div>
+                    <h3 class="text-sm font-semibold text-sage-900">Mindful Eating &amp; Prakriti Talks</h3>
+                    <p class="text-xs text-mutedink">Local Manipuri plant-based wisdom</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-6 pt-5 border-t border-sage-100 flex items-center justify-between text-xs">
+                <span class="text-mutedink">Live on Zoom · All Levels</span>
+                <span class="font-semibold text-sage-700 flex items-center gap-1">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Open for Next 21-Day Batch
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. STATS BAR -->
+  <section class="border-y border-sage-200/80 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 text-center">
+        <div class="reveal">
+          <p class="font-serif text-3xl sm:text-4xl font-semibold text-sage-800">25+</p>
+          <p class="text-xs sm:text-sm text-mutedink mt-1 font-medium">Batches Completed</p>
+        </div>
+        <div class="reveal">
+          <p class="font-serif text-3xl sm:text-4xl font-semibold text-sage-800">4:30 AM</p>
+          <p class="text-xs sm:text-sm text-mutedink mt-1 font-medium">Daily Live Routine</p>
+        </div>
+        <div class="reveal">
+          <p class="font-serif text-3xl sm:text-4xl font-semibold text-sage-800">21-Day</p>
+          <p class="text-xs sm:text-sm text-mutedink mt-1 font-medium">Guided Wellness Journey</p>
+        </div>
+        <div class="reveal">
+          <p class="font-serif text-3xl sm:text-4xl font-semibold text-sage-800">₹0</p>
+          <p class="text-xs sm:text-sm text-mutedink mt-1 font-medium">Coaching Fees · Community Mentorship</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. WHY HEALTHSPAN SECTION -->
+  <section id="why" class="py-20 md:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-14 reveal">
+        <p class="text-xs font-semibold uppercase tracking-widest text-sage-600 mb-3">Why Healthspan Matters</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-medium text-sage-900 mb-4">Lifespan vs. Healthspan</h2>
+        <p class="text-mutedink text-base sm:text-lg leading-relaxed">
+          Modern life has extended how long we live—<strong>lifespan</strong>—yet our goal is extending the years we feel energetic, mobile, and clear-minded: <strong>healthspan</strong>. Our preventive wellness approach focuses on everyday lifestyle habits, never clinical claims.
+        </p>
+      </div>
+
+      <!-- Contrast Banner -->
+      <div class="grid md:grid-cols-2 gap-6 mb-12 reveal">
+        <div class="p-6 sm:p-8 rounded-3xl bg-white border border-sage-200/80">
+          <span class="text-xs font-semibold uppercase tracking-wider text-mutedink">Lifespan</span>
+          <h3 class="font-serif text-2xl text-sage-900 mt-1 mb-2">Total years lived</h3>
+          <p class="text-sm text-mutedink leading-relaxed">Often focuses on reacting after discomfort appears. Many people spend their later decades managing fatigue and reduced mobility.</p>
+        </div>
+        <div class="p-6 sm:p-8 rounded-3xl bg-sage-800 text-cream shadow-lg">
+          <span class="text-xs font-semibold uppercase tracking-wider text-sage-200">Healthspan (Our Focus)</span>
+          <h3 class="font-serif text-2xl text-white mt-1 mb-2">Vibrant, active years lived well</h3>
+          <p class="text-sm text-sage-100 leading-relaxed">Built proactively through morning routines, mindful plant-forward meals, restful sleep, movement, and supportive community habits.</p>
+        </div>
+      </div>
+
+      <!-- 4 Core Drivers -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 rounded-2xl bg-white border border-sage-200/80 hover:border-sage-400 transition-colors reveal">
+          <div class="w-10 h-10 rounded-xl bg-sage-50 text-sage-700 flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>
+          </div>
+          <h3 class="font-serif text-lg font-medium text-sage-900 mb-2">Cellular Health</h3>
+          <p class="text-sm text-mutedink leading-relaxed">Supporting everyday vitality through consistent hydration, movement, and restorative sleep rhythms.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white border border-sage-200/80 hover:border-sage-400 transition-colors reveal">
+          <div class="w-10 h-10 rounded-xl bg-sage-50 text-sage-700 flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22c4-4 8-7.5 8-12a8 8 0 10-16 0c0 4.5 4 8 8 12z"/></svg>
+          </div>
+          <h3 class="font-serif text-lg font-medium text-sage-900 mb-2">Plant Nutrients</h3>
+          <p class="text-sm text-mutedink leading-relaxed">Harnessing colorful whole foods and local seasonal produce rich in phytonutrients and fiber.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white border border-sage-200/80 hover:border-sage-400 transition-colors reveal">
+          <div class="w-10 h-10 rounded-xl bg-sage-50 text-sage-700 flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v18m-6-6l6 6 6-6"/></svg>
+          </div>
+          <h3 class="font-serif text-lg font-medium text-sage-900 mb-2">Balanced Microbiome</h3>
+          <p class="text-sm text-mutedink leading-relaxed">Nurturing gut comfort and daily energy with mindful eating habits and fiber-dense meals.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white border border-sage-200/80 hover:border-sage-400 transition-colors reveal">
+          <div class="w-10 h-10 rounded-xl bg-sage-50 text-sage-700 flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3 class="font-serif text-lg font-medium text-sage-900 mb-2">Exposome &amp; Lifestyle</h3>
+          <p class="text-sm text-mutedink leading-relaxed">Building daily resilience against modern stress, screen fatigue, and sedentary routines.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FEATURES / UNIQUE SOLUTION PROTOCOL -->
+  <section id="protocol" class="py-20 md:py-24 bg-sage-50/70 border-y border-sage-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-14 reveal">
+        <p class="text-xs font-semibold uppercase tracking-widest text-sage-600 mb-3">The Protocol</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-medium text-sage-900 mb-4">The Unique Solution Protocol</h2>
+        <p class="text-mutedink text-base sm:text-lg">
+          Four practical pillars designed to fit real families in Imphal and beyond—no crash diets, no guesswork, just steady daily momentum.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
+        <!-- Feature 1 -->
+        <div class="p-7 sm:p-8 rounded-3xl bg-white border border-sage-200/80 shadow-sm reveal">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-sage-100 text-sage-800 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            </div>
+            <h3 class="font-serif text-xl font-medium text-sage-900">Daily 4:30 AM Live Routine</h3>
+          </div>
+          <p class="text-sm sm:text-base text-mutedink leading-relaxed">
+            Start every morning together on Zoom with guided meditation, breathwork, energizing Zumba movement, and short Mindful Eating Talks that set a calm, purposeful tone for the whole day.
+          </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="p-7 sm:p-8 rounded-3xl bg-white border border-sage-200/80 shadow-sm reveal">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-sage-100 text-sage-800 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22c4.97 0 9-4.03 9-9-4.97 0-9 4.03-9 9z"/><path d="M12 13V3"/></svg>
+            </div>
+            <h3 class="font-serif text-xl font-medium text-sage-900">Ayurvedic Prakriti &amp; Shad Rasa</h3>
+          </div>
+          <p class="text-sm sm:text-base text-mutedink leading-relaxed">
+            Learn to balance the six traditional tastes (Shad Rasa) alongside your unique Prakriti, using familiar, locally available Manipuri plant-based foods in simple everyday plates.
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="p-7 sm:p-8 rounded-3xl bg-white border border-sage-200/80 shadow-sm reveal">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-sage-100 text-sage-800 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-3 3"/></svg>
+            </div>
+            <h3 class="font-serif text-xl font-medium text-sage-900">Body Composition &amp; Metabolic Tracking</h3>
+          </div>
+          <p class="text-sm sm:text-base text-mutedink leading-relaxed">
+            Track meaningful wellness markers—including BMI, visceral fat trends, skeletal muscle percentage, and Resting Metabolic Rate insights—so progress goes far beyond the bathroom scale.
+          </p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="p-7 sm:p-8 rounded-3xl bg-white border border-sage-200/80 shadow-sm reveal">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-sage-100 text-sage-800 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            </div>
+            <h3 class="font-serif text-xl font-medium text-sage-900">Motivational Support &amp; Health Buddies</h3>
+          </div>
+          <p class="text-sm sm:text-base text-mutedink leading-relaxed">
+            Stay consistent with caring Health Buddies and daily encouragement. Build sustainable lifestyle habits without crash diets, rigid rules, or coaching fees.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 21-DAY WELLNESS TIMELINE -->
+  <section id="timeline" class="py-20 md:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-16 reveal">
+        <p class="text-xs font-semibold uppercase tracking-widest text-sage-600 mb-3">Your 21-Day Journey</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-medium text-sage-900 mb-4">The 21-Day Wellness Timeline</h2>
+        <p class="text-mutedink text-base sm:text-lg">Three gentle weekly phases designed to build sustainable habits one morning at a time.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Week 1 -->
+        <div class="relative p-7 rounded-3xl bg-white border border-sage-200/80 shadow-sm reveal">
+          <span class="inline-block px-3 py-1 rounded-full bg-sage-100 text-sage-800 text-xs font-bold tracking-wide mb-4">Days 1–7</span>
+          <h3 class="font-serif text-2xl text-sage-900 mb-3">Awaken &amp; Reset</h3>
+          <p class="text-sm text-mutedink leading-relaxed mb-4">
+            Ease into the 4:30 AM morning rhythm, learn balanced plate portions, focus on hydration, and reset daily meal timing with local whole foods.
+          </p>
+          <ul class="space-y-2 text-xs text-sage-800 font-medium">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sage-600"></span> Joining the 4:30 AM Zoom circle</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sage-600"></span> Mindful hydration &amp; timing</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sage-600"></span> Baseline lifestyle check-in</li>
+          </ul>
+        </div>
+
+        <!-- Week 2 -->
+        <div class="relative p-7 rounded-3xl bg-sage-800 text-cream shadow-lg reveal">
+          <span class="inline-block px-3 py-1 rounded-full bg-sage-600 text-white text-xs font-bold tracking-wide mb-4">Days 8–14</span>
+          <h3 class="font-serif text-2xl text-white mb-3">Balance &amp; Build Momentum</h3>
+          <p class="text-sm text-sage-100 leading-relaxed mb-4">
+            Deepen consistency with daily movement, balanced Shad Rasa meal plates, and daily encouragement alongside your assigned Health Buddies.
+          </p>
+          <ul class="space-y-2 text-xs text-sage-100 font-medium">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sage-300"></span> Balanced 25/25/50 meal plates</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sage-300"></span> Daily Zumba &amp; breathwork flow</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sage-300"></span> Prakriti-aligned food choices</li>
+          </ul>
+        </div>
+
+        <!-- Week 3 -->
+        <div class="relative p-7 rounded-3xl bg-white border border-sage-200/80 shadow-sm reveal">
+          <span class="inline-block px-3 py-1 rounded-full bg-sage-100 text-sage-800 text-xs font-bold tracking-wide mb-4">Days 15–21</span>
+          <h3 class="font-serif text-2xl text-sage-900 mb-3">Anchor Your Routine</h3>
+          <p class="text-sm text-mutedink leading-relaxed mb-4">
+            Turn daily actions into natural habits, celebrate your 21-day progress check-in, and feel confident carrying your healthy rhythm forward.
+          </p>
+          <ul class="space-y-2 text-xs text-sage-800 font-medium">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sage-600"></span> Day 21 progress reflection</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sage-600"></span> Sustainable daily lifestyle rhythm</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sage-600"></span> Pathway to ongoing HWHL batches</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. TESTIMONIALS / COMMUNITY VOICES -->
+  <section id="community" class="py-20 md:py-24 bg-sage-50/70 border-y border-sage-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-14 reveal">
+        <p class="text-xs font-semibold uppercase tracking-widest text-sage-600 mb-3">Community Voices</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-medium text-sage-900 mb-4">Real Stories from Our Morning Circle</h2>
+        <p class="text-mutedink text-base">Shared experiences from members showing up together every day.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-7 rounded-3xl bg-white border border-sage-200/80 shadow-sm reveal">
+          <p class="text-sm text-slateink leading-relaxed italic mb-6">
+            "Waking up at 4:30 AM used to feel impossible. Having Coach Sudhir and our Health Buddies live on Zoom turned it into the calmest, most energizing hour of my entire day."
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-sage-200 text-sage-800 font-semibold text-sm flex items-center justify-center">TB</div>
+            <div>
+              <p class="text-sm font-semibold text-sage-900">Tombi B.</p>
+              <p class="text-xs text-mutedink">Imphal West · HWHL Member</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-white border border-sage-200/80 shadow-sm reveal">
+          <p class="text-sm text-slateink leading-relaxed italic mb-6">
+            "I loved that I didn't have to give up local Manipuri home food. Learning about Shad Rasa and mindful plate portions helped me feel lighter, more active, and consistent."
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-sage-200 text-sage-800 font-semibold text-sm flex items-center justify-center">RM</div>
+            <div>
+              <p class="text-sm font-semibold text-sage-900">Ranjit M.</p>
+              <p class="text-xs text-mutedink">Imphal East · HWHL Member</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-white border border-sage-200/80 shadow-sm reveal">
+          <p class="text-sm text-slateink leading-relaxed italic mb-6">
+            "The zero coaching fee mentorship and warm encouragement made all the difference. There's no pressure—just steady daily guidance and friends who care about your routine."
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-sage-200 text-sage-800 font-semibold text-sm flex items-center justify-center">LD</div>
+            <div>
+              <p class="text-sm font-semibold text-sage-900">Linthoi D.</p>
+              <p class="text-xs text-mutedink">Langthabal · HWHL Member</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. COMMUNITY PARTICIPATION (PRICING REFRAMED) -->
+  <section class="py-20 md:py-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-white border border-sage-200 shadow-lg p-8 sm:p-12 text-center reveal">
+        <p class="text-xs font-semibold uppercase tracking-widest text-sage-600 mb-3">How to Join</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-medium text-sage-900 mb-4">Community Mentorship with Zero Coaching Fees</h2>
+        <p class="text-mutedink max-w-2xl mx-auto text-base mb-10">
+          Joining our <strong>21-Day Wellness Program</strong> and receiving daily mentorship from Coach Sudhir Sharma comes with <strong>₹0 coaching fees</strong>. Begin with a simple three-step start:
+        </p>
+
+        <div class="grid sm:grid-cols-3 gap-6 text-left mb-10">
+          <div class="p-5 rounded-2xl bg-sage-50 border border-sage-100">
+            <span class="font-serif text-2xl text-sage-700 font-semibold">1</span>
+            <h3 class="text-sm font-semibold text-sage-900 mt-2 mb-1">Health Risk Assessment</h3>
+            <p class="text-xs text-mutedink leading-relaxed">Complete a complimentary 1-on-1 lifestyle &amp; goal check-in with our team.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-sage-50 border border-sage-100">
+            <span class="font-serif text-2xl text-sage-700 font-semibold">2</span>
+            <h3 class="text-sm font-semibold text-sage-900 mt-2 mb-1">Meet Your Health Buddies</h3>
+            <p class="text-xs text-mutedink leading-relaxed">Receive your Zoom link and join our supportive morning WhatsApp circle.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-sage-50 border border-sage-100">
+            <span class="font-serif text-2xl text-sage-700 font-semibold">3</span>
+            <h3 class="text-sm font-semibold text-sage-900 mt-2 mb-1">Show Up for 21 Days</h3>
+            <p class="text-xs text-mutedink leading-relaxed">Experience meditation, breathwork, Zumba, and mindful eating daily at 4:30 AM.</p>
+          </div>
+        </div>
+
+        <button onclick="openAssessmentModal()" class="px-8 py-3.5 rounded-full bg-sage-700 text-cream font-semibold text-sm sm:text-base hover:bg-sage-800 shadow-md transition-all">
+          Book Your Complimentary Assessment
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. INTERACTIVE FAQ ACCORDION -->
+  <section id="faq" class="py-20 md:py-24 bg-sage-50/70 border-t border-sage-200/70">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 reveal">
+        <p class="text-xs font-semibold uppercase tracking-widest text-sage-600 mb-3">FAQ</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-medium text-sage-900">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="space-y-3 reveal">
+        <!-- Q1 -->
+        <div class="faq-item rounded-2xl bg-white border border-sage-200/80 overflow-hidden">
+          <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4">
+            <span class="font-semibold text-sm sm:text-base text-sage-900">What happens during the 21-day wellness program?</span>
+            <span class="faq-icon text-sage-600 text-xl font-light transition-transform duration-300 shrink-0">+</span>
+          </button>
+          <div class="faq-content px-6">
+            <p class="pb-5 text-sm text-mutedink leading-relaxed">For 21 consecutive mornings at 4:30 AM on Zoom, we practice guided meditation, breathwork, joyful Zumba movement, and short Mindful Eating Talks—paired with balanced meal plate sharing and Health Buddy encouragement.</p>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="faq-item rounded-2xl bg-white border border-sage-200/80 overflow-hidden">
+          <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4">
+            <span class="font-semibold text-sm sm:text-base text-sage-900">Is there any coaching fee?</span>
+            <span class="faq-icon text-sage-600 text-xl font-light transition-transform duration-300 shrink-0">+</span>
+          </button>
+          <div class="faq-content px-6">
+            <p class="pb-5 text-sm text-mutedink leading-relaxed">No. Community mentorship, daily 4:30 AM live Zoom sessions, and group encouragement have zero coaching fees (₹0).</p>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="faq-item rounded-2xl bg-white border border-sage-200/80 overflow-hidden">
+          <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4">
+            <span class="font-semibold text-sm sm:text-base text-sage-900">Do I need to follow a strict diet?</span>
+            <span class="faq-icon text-sage-600 text-xl font-light transition-transform duration-300 shrink-0">+</span>
+          </button>
+          <div class="faq-content px-6">
+            <p class="pb-5 text-sm text-mutedink leading-relaxed">Not at all. We do not promote crash diets or rigid restriction. Instead, we focus on mindful plate structure, Ayurvedic Shad Rasa (the six tastes), and familiar local plant-based foods.</p>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="faq-item rounded-2xl bg-white border border-sage-200/80 overflow-hidden">
+          <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4">
+            <span class="font-semibold text-sm sm:text-base text-sage-900">What is a Health Risk Assessment?</span>
+            <span class="faq-icon text-sage-600 text-xl font-light transition-transform duration-300 shrink-0">+</span>
+          </button>
+          <div class="faq-content px-6">
+            <p class="pb-5 text-sm text-mutedink leading-relaxed">It is a complimentary, non-clinical wellness conversation where we review your daily lifestyle habits, energy goals, and optional body composition markers to help you start the 21-day program smoothly.</p>
+          </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="faq-item rounded-2xl bg-white border border-sage-200/80 overflow-hidden">
+          <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4">
+            <span class="font-semibold text-sm sm:text-base text-sage-900">How do online Zoom sessions work?</span>
+            <span class="faq-icon text-sage-600 text-xl font-light transition-transform duration-300 shrink-0">+</span>
+          </button>
+          <div class="faq-content px-6">
+            <p class="pb-5 text-sm text-mutedink leading-relaxed">Once you complete your quick assessment, we share a single daily Zoom link directly via WhatsApp. Simply tap the link on your smartphone from the comfort of home each morning at 4:30 AM.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. FINAL CTA SECTION & FOOTER -->
+  <section class="py-20 bg-sage-900 text-cream">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+      <h2 class="font-serif text-3xl sm:text-4xl font-medium text-white mb-4">Ready to start your 21-day wellness journey?</h2>
+      <p class="text-sage-200 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+        Take your first gentle step toward lasting energy, mindful habits, and a supportive morning community guided by Coach Sudhir Sharma.
+      </p>
+      <button onclick="openAssessmentModal()" class="px-8 py-4 rounded-full bg-cream text-sage-900 font-semibold text-sm sm:text-base hover:bg-sage-100 shadow-lg transition-all">
+        Start Free Health Risk Assessment
+      </button>
+    </div>
+  </section>
+
+  <footer class="bg-sage-900 text-sage-300 border-t border-sage-800 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      <div class="flex flex-col md:flex-row items-center gap-4">
+        <img
+          src="./assets/hwhl-logo.png"
+          alt="Sudhir Sharma's HWHL emblem"
+          class="w-14 h-14 rounded-full object-contain p-0.5 ring-2 ring-sage-600 bg-[#F8F6D8] shrink-0"
+          onerror="this.style.display='none';"
+        />
+        <div>
+          <p class="font-serif text-lg text-white font-medium">Healthy Weight Healthy Living (HWHL)</p>
+          <p class="text-xs text-sage-300 mt-1">
+            Powered by Wellness Solutions · Guided by Coach Sudhir Sharma (Anoubam Sudhir Sharma)
+          </p>
+          <p class="text-xs text-sage-400 mt-0.5">
+            Healthspan &amp; Preventive Wellness Coach · Langthabal Kunja Awang Leikai, Imphal, Manipur
+          </p>
+        </div>
+      </div>
+      <div class="text-xs text-sage-400">
+        <p>&copy; <span id="year"></span> HWHL Community. Preventive wellness &amp; lifestyle education only.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE HEALTH RISK ASSESSMENT MODAL -->
+  <div id="assessment-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-sage-900/60 backdrop-blur-sm">
+    <div class="relative w-full max-w-md bg-cream rounded-3xl border border-sage-200 shadow-2xl p-6 sm:p-8">
+      <button onclick="closeAssessmentModal()" aria-label="Close modal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-sage-100 text-sage-800 flex items-center justify-center hover:bg-sage-200 transition-colors">
+        &times;
+      </button>
+
+      <div id="modal-form-state">
+        <p class="text-xs font-semibold uppercase tracking-wider text-sage-600 mb-1">21-Day Wellness Program</p>
+        <h3 class="font-serif text-2xl text-sage-900 mb-2">Free Health Risk Assessment</h3>
+        <p class="text-xs text-mutedink mb-5">Share your primary wellness goal and we will connect you with Coach Sudhir Sharma's morning circle.</p>
+
+        <form onsubmit="submitAssessment(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-sage-800 mb-1">Your Name</label>
+            <input id="visitor-name" type="text" required placeholder="e.g., Sanatombi Devi" class="w-full px-4 py-2.5 rounded-xl bg-white border border-sage-200 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-sage-800 mb-1">Primary Wellness Goal</label>
+            <select id="visitor-goal" class="w-full px-4 py-2.5 rounded-xl bg-white border border-sage-200 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500">
+              <option value="Healthy Weight & Energy">Healthy Weight &amp; Daily Energy</option>
+              <option value="Morning Routine & Consistency">Build a 4:30 AM Morning Routine</option>
+              <option value="Gut Comfort & Mindful Eating">Gut Comfort &amp; Mindful Eating</option>
+              <option value="Long-term Healthspan">Long-term Healthspan &amp; Mobility</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-full bg-sage-700 text-cream font-semibold text-sm hover:bg-sage-800 transition-colors shadow-sm">
+            Request My Free Assessment
+          </button>
+        </form>
+      </div>
+
+      <!-- Confirmation State -->
+      <div id="modal-success-state" class="hidden text-center py-4">
+        <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-3 text-xl font-bold">✓</div>
+        <h3 class="font-serif text-2xl text-sage-900 mb-2">Welcome to HWHL!</h3>
+        <p id="success-message" class="text-sm text-mutedink mb-6"></p>
+        <a id="whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full py-3 rounded-full bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-700 transition-colors mb-2.5">
+          Continue on WhatsApp
+        </a>
+        <button onclick="closeAssessmentModal()" class="text-xs text-mutedink hover:text-sage-800 underline">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal Vanilla JavaScript -->
+  <script>
+    // Dynamic copyright year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile Menu Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Smooth Scroll Reveal with IntersectionObserver
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const isActive = item.classList.contains('active');
+        document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('active'));
+        if (!isActive) item.classList.add('active');
+      });
+    });
+
+    // Assessment Modal Logic
+    const modal = document.getElementById('assessment-modal');
+    const formState = document.getElementById('modal-form-state');
+    const successState = document.getElementById('modal-success-state');
+
+    function openAssessmentModal() {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      formState.classList.remove('hidden');
+      successState.classList.add('hidden');
+    }
+
+    function closeAssessmentModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeAssessmentModal();
+    });
+
+    function submitAssessment(event) {
+      event.preventDefault();
+      const name = document.getElementById('visitor-name').value.trim();
+      const goal = document.getElementById('visitor-goal').value;
+
+      document.getElementById('success-message').textContent =
+        `Thank you, ${name}! Your goal ("${goal}") is noted. Tap below to message Coach Sudhir Sharma on WhatsApp and receive the 4:30 AM Zoom link.`;
+
+      const text = encodeURIComponent(`Hi Coach Sudhir! My name is ${name}. I would like to book my complimentary 21-Day HWHL Health Risk Assessment. My primary goal is: ${goal}.`);
+      document.getElementById('whatsapp-link').href = `https://wa.me/918974292804?text=${text}`;
+
+      formState.classList.add('hidden');
+      successState.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
